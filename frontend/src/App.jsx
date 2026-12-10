@@ -29,7 +29,7 @@ function App() {
           <DepartmentBarChart name="Department" />
         </div>
       </section>
-      <section id="spacer"></section> 
+      <section id="spacer"></section>
     </>
   )
 }
