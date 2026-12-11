@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
 
 app = FastAPI()
 
@@ -16,4 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.frontend("/", directory="../frontend/dist")
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+
+app.frontend("/", directory=FRONTEND_DIST)
