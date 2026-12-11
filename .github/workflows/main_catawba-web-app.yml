@@ -1,4 +1,36 @@
-working-directory: frontend
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
+# More info on Python, GitHub Actions, and Azure App Service: https://aka.ms/python-webapps-actions
+
+name: Build and deploy Python app to Azure Web App - catawba-web-app
+
+on:
+  push:
+    branches:
+      - 'main'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read #This is required for actions/checkout
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Install Node.js so GitHub Actions can build the React/Vite frontend.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      # Install the exact frontend dependencies recorded in package-lock.json.
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
 
       # Create the production frontend in frontend/dist.
       - name: Build React frontend
@@ -19,15 +51,13 @@ working-directory: frontend
           pip install -r requirements.txt
                 
       # By default, when you enable GitHub CI/CD integration through the Azure portal, the platform automatically sets the SCM_DO_BUILD_DURING_DEPLOYMENT application setting to true. This triggers the use of Oryx, a build engine that handles application compilation and dependency installation (e.g., pip install) directly on the platform during deployment. Hence, we exclude the antenv virtual environment directory from the deployment artifact to reduce the payload size. 
-       - name: Upload artifact for deployment jobs
+      - name: Upload artifact for deployment jobs
         uses: actions/upload-artifact@v4
         with:
           name: python-app
           path: |
             .
             !antenv/
-            !.venv/
-            !.git/
             !frontend/node_modules/
 
       # 🚫 Opting Out of Oryx Build
@@ -62,3 +92,4 @@ working-directory: frontend
         with:
           app-name: 'catawba-web-app'
           slot-name: 'Production'
+          
