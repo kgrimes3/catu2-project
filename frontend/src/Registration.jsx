@@ -10,7 +10,7 @@ function Registration() {
                         <img src={logoImg} width="30%" height="90%"/>
                     </div>
                                     
-                    <h2 style={{ marginTop: '24px', marginLeft: '32px' }}><b>Equipment Dashboard</b></h2>
+                    <h2 style={{ marginTop: '24px', marginLeft: '32px' }}><b>IT Dashboard</b></h2>
                 </header>
             </section>
 
