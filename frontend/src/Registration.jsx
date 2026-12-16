@@ -1,5 +1,5 @@
 import logoImg from './assets/logo.png'
-import RegistrationForm from './RegistrationForm.jsx'
+import { RegistrationForm, LookupForm } from './RegistrationForm.jsx'
 
 function Registration() {
     return (
@@ -14,10 +14,16 @@ function Registration() {
                 </header>
             </section>
 
-            <section id="center">
-                <h1><b>Registration Page</b></h1>
-                <h2>Need to register equipment?</h2>
-                <RegistrationForm />
+            <section className="registration-center">
+                <h1 className="registration-title"><b>Registration & Lookup</b></h1>
+                <div className="registration-form-panel">
+                    <h2>Need to register equipment?</h2>
+                    <RegistrationForm />
+                </div>
+                <div className="registration-form-panel">
+                    <h2>Need to lookup equipment?</h2>
+                    <LookupForm />
+                </div>
             </section>
         </div>
     );
