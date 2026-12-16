@@ -126,6 +126,14 @@ header {
   }
 }
 
+.stats-center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px; 
+  place-content: center;
+  margin-top: 32px;
+}
+
 .stats {
   display: flex;
   gap: 24px;
@@ -135,6 +143,7 @@ header {
 .charts {
   display: flex;
   gap: 0px;
+  justify-content: center;
 }
 
 .sidebar {

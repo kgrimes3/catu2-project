@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Bar } from 'react-chartjs-2'
+import { Bar, Pie } from 'react-chartjs-2'
 import 'chart.js/auto'
 
 const equipment_types = [
@@ -17,7 +17,7 @@ function EquipmentBarChart({ name }) {
         {
           label: 'Equipment data',
           data: [10, 5, 2, 1],
-          backgroundColor: '#4f86c6',
+          backgroundColor: ['#4f86c6', '#c64f4f', '#4fc66e', '#c6c64f'],
         },
       ],
     }),
@@ -27,9 +27,12 @@ function EquipmentBarChart({ name }) {
   return (
     <div style={{ backgroundColor: '#f0f0f0', height: '360px', padding: '16px' }}>
       <h2>{name}</h2>
-      <Bar
+      <Pie
         data={data}
         options={{
+          layout:{
+            padding: 16,
+          },
           maintainAspectRatio: false,
           responsive: true,
         }}
@@ -46,7 +49,7 @@ function SoftwareBarChart({ name }) {
         {
           label: 'Software data',
           data: [15, 10, 5, 2],
-          backgroundColor: '#aa22aa',
+          backgroundColor: ['#aa22aa', '#22aa22', '#2222aa', '#aaaa22'],
         },
       ],
     }),
@@ -56,9 +59,12 @@ function SoftwareBarChart({ name }) {
   return (
     <div style={{ backgroundColor: '#f0f0f0', height: '360px', padding: '16px' }}>
       <h2>{name}</h2>
-      <Bar
+      <Pie
         data={data}
         options={{
+          layout:{
+            padding: 16
+          },
           maintainAspectRatio: false,
           responsive: true,
         }}
@@ -75,7 +81,7 @@ function DepartmentBarChart({ name }) {
         {
           label: 'Department data',
           data: [20, 15, 10, 5],
-          backgroundColor: '#22aa22',
+          backgroundColor: ['#22aa22', '#aa22aa', '#2222aa', '#aaaa22'],
         },
       ],
     }),
@@ -85,9 +91,12 @@ function DepartmentBarChart({ name }) {
   return (
     <div style={{ backgroundColor: '#f0f0f0', height: '360px', padding: '16px' }}>
       <h2>{name}</h2>
-      <Bar
+      <Pie
         data={data}
         options={{
+          layout:{
+            padding: 16,
+          },
           maintainAspectRatio: false,
           responsive: true,
         }}

@@ -1,6 +1,6 @@
 import logoImg from './assets/logo.png'
 import './App.css'
-import { SoftwareBarChart, EquipmentBarChart, DepartmentBarChart } from './BarChartComponent.jsx'
+import { SoftwareBarChart, EquipmentBarChart, DepartmentBarChart } from './ChartComponents.jsx'
 import { StatBlock } from './StatBlock.jsx'
 function Home() {
     return (
@@ -15,7 +15,7 @@ function Home() {
                     </header>
                 </section>
         
-                <section id="center">
+                <div className="stats-center">
                     <div className="stats">
                         <StatBlock label="Total Equipment" value="150" />
                         <StatBlock label="Active Users" value="200" />
@@ -28,7 +28,7 @@ function Home() {
                         <SoftwareBarChart name="Software" />
                         <DepartmentBarChart name="Department" />
                     </div>
-                </section>
+                </div>
             </div>
     );
 }
