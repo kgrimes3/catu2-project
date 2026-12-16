@@ -1,14 +1,10 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
 import logoImg from './assets/logo.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import { SoftwareBarChart, EquipmentBarChart, DepartmentBarChart } from './BarChartComponent.jsx'
 import { StatBlock } from './StatBlock.jsx'
 function Home() {
     return (
-            <div className="content">
+            <div>
                 <section id="top">
                     <header>
                         <div className="logo">    

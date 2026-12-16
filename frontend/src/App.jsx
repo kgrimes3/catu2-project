@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import './App.css'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import Home from './index.jsx'
+import Home from './Home.jsx'
 import Navbar from './Navbar.jsx'
+import Registration from './Registration.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -15,6 +15,7 @@ function App() {
           <div className="content">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/registration" element={<Registration />} />
             </Routes>
           </div>
         </div>
