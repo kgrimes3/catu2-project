@@ -9,7 +9,7 @@ function Navbar(){
                 <nav> 
                     <li><Link to="/">Home</Link></li>
                     <li><Link to="/registration">Registration</Link></li>
-                    <li><Link to="/contact">Contact</Link></li>
+                    <li><Link to="/tickets">Tickets</Link></li>
                 </nav>
             </div>
         </section>
