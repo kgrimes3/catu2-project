@@ -1,10 +1,18 @@
+import { useState } from 'react'
+
 async function handleRegistrationSubmit(event) {
-    event.preventDefault();
     const messageElement = document.getElementById('registration-message');
+    const registration = {
+        username: event.target.username.value,
+        department: event.target.department.value,
+        equipment: event.target.equipment.value
+    };
+
     console.log('Form submitted:', event);
-    console.log('Username:', event.target.username.value);
-    console.log('Department:', event.target.department.value);
-    console.log('Equipment:', event.target.equipment.value);
+    console.log('Action:', event.target.action.value);
+    console.log('Username:', registration.username);
+    console.log('Department:', registration.department);
+    console.log('Equipment:', registration.equipment);
 
     try {
         const response = await fetch('http://127.0.0.1:8000/register', {
@@ -12,11 +20,7 @@ async function handleRegistrationSubmit(event) {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({
-                username: event.target.username.value,
-                department: event.target.department.value,
-                equipment: event.target.equipment.value
-            })
+            body: JSON.stringify(registration)
         });
 
         if (!response.ok) {
@@ -25,6 +29,7 @@ async function handleRegistrationSubmit(event) {
 
         const result = await response.json();
         console.log('Registration successful:', result);
+       // onRegistrationComplete(registration);
         messageElement.textContent = 'Registration successful!';
         messageElement.style.color = 'green'; 
     } catch (error) {
@@ -34,9 +39,9 @@ async function handleRegistrationSubmit(event) {
     }
 }
 
-async function handleLookupSubmit(event) {
-    event.preventDefault();
-    const messageElement = document.getElementById('lookup-message');
+async function handleLookupSubmit(event, onLookupComplete) {
+    const messageElement = document.getElementById('registration-message');
+    
     console.log('Lookup form submitted:', event);
     console.log('Username:', event.target.username.value);
     console.log('Department:', event.target.department.value);
@@ -62,6 +67,7 @@ async function handleLookupSubmit(event) {
         } else {
             messageElement.textContent = 'Lookup successful! Equipment: ' + result;
             messageElement.style.color = 'green'; 
+            //onLookupComplete(json.parse(result));
         }
     } catch (error) {
         console.error('Error looking up user:', error);
@@ -70,9 +76,28 @@ async function handleLookupSubmit(event) {
     }
 }
 
-function RegistrationForm() {
+async function handleSubmit(event, onLookupComplete){
+    event.preventDefault();
+    const action = event.target.action.value;
+
+    if(action=="register"){
+        handleRegistrationSubmit(event);
+    }
+    else if(action=="lookup"){
+        await handleLookupSubmit(event, onLookupComplete);
+    }
+}
+
+function RegistrationForm({ onLookupComplete }) {
+    const [selectedAction, setSelectedAction] = useState('register');
+
     return (
-        <form onSubmit={handleRegistrationSubmit}>
+        <form onSubmit={(event) => handleSubmit(event, onLookupComplete)}>
+            <label htmlFor="action"><b>Action</b></label>
+            <select name="action" id="action" value={selectedAction} onChange={(e) => setSelectedAction(e.target.value)} required>
+                <option value="register">Register</option>
+                <option value="lookup">Lookup</option>
+            </select>
             <label htmlFor="username"><b>Username </b></label>
             <input type="text" id="username" name="username" required />
             <label htmlFor="department"><b>Department</b></label>
@@ -84,38 +109,23 @@ function RegistrationForm() {
                 <option value="Music">Music</option>
                 <option value="Environment">Environment</option>
             </select>
-            <label htmlFor="equipment"><b>Equipment</b></label>
-            <select name="equipment" id="equipment" required>
-                <option value="">Select equipment</option>
-                <option value="laptop">Loaner Laptop</option>
-                <option value="monitor">Monitor</option>
-                <option value="keyboard">Keyboard</option>
-                <option value="mouse">Mouse</option>
-            </select>
-            <button type="submit"><b>Register</b></button>
+            {selectedAction !== 'lookup' && <div style={{display: 'flex', flexDirection: 'column'}}>
+                <label htmlFor="equipment"><b>Equipment</b></label>
+                <select name="equipment" id="equipment" required>
+                    <option value="">Select equipment</option>
+                    <option value="laptop">Loaner Laptop</option>
+                    <option value="monitor">Monitor</option>
+                    <option value="keyboard">Keyboard</option>
+                    <option value="mouse">Mouse</option>
+                </select>
+            </div>
+            }
+            <button type="submit"><b>Submit</b></button>
             <h2 id="registration-message"></h2>
+            
         </form>
         
     );
 }
 
-function LookupForm() {
-    return (
-        <form onSubmit={handleLookupSubmit}>
-            <label htmlFor="username"><b>Username </b></label>
-            <input type="text" id="username" name="username" required />
-            <label htmlFor="department"><b>Department</b></label>
-            <select name="department" id="department" required>
-                <option value="">Select a department</option>
-                <option value="IT">Information Technology</option>
-                <option value="HR">Human Resources</option>
-                <option value="Finance">Business</option>
-                <option value="Music">Music</option>
-                <option value="Environment">Environment</option>
-            </select>
-            <button type="submit"><b>Lookup</b></button>
-            <h2 id="lookup-message"></h2>
-        </form>
-    );
-}
-export { RegistrationForm, LookupForm };
+export { RegistrationForm };

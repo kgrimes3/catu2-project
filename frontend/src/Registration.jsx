@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import logoImg from './assets/logo.png'
-import { RegistrationForm, LookupForm } from './RegistrationForm.jsx'
+import { RegistrationForm } from './RegistrationForm.jsx'
+import RegistrationResults from './RegistrationResults.jsx'
 
 function Registration() {
+    const [lookupResult, setLookupResult] = useState(null);
+
     return (
         <div>
             <section id="top">
@@ -16,13 +20,9 @@ function Registration() {
 
             <section className="registration-center">
                 <h1 className="registration-title"><b>Registration & Lookup</b></h1>
-                <div className="registration-form-panel">
-                    <h2>Need to register equipment?</h2>
-                    <RegistrationForm />
-                </div>
-                <div className="registration-form-panel">
-                    <h2>Need to lookup equipment?</h2>
-                    <LookupForm />
+                <div id="form-panel" className="registration-form-panel">
+                    <RegistrationForm onRegistrationComplete={setLookupResult} />
+                    {lookupResult && <RegistrationResults {...lookupResult} />}
                 </div>
             </section>
         </div>
