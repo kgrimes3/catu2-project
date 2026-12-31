@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import RegistrationResults from './RegistrationResults';
 
 async function handleRegistrationSubmit(event) {
     const messageElement = document.getElementById('registration-message');
@@ -29,17 +30,22 @@ async function handleRegistrationSubmit(event) {
 
         const result = await response.json();
         console.log('Registration successful:', result);
-       // onRegistrationComplete(registration);
-        messageElement.textContent = 'Registration successful!';
-        messageElement.style.color = 'green'; 
+        // onRegistrationComplete(registration);
+        //messageElement.textContent = 'Registration successful!';
+        //messageElement.style.color = 'green'; 
+
+        return registration;
     } catch (error) {
         console.error('Error registering user:', error);
-        messageElement.textContent = 'Error registering user.';
-        messageElement.style.color = 'red'; 
+        
+        //messageElement.textContent = 'Error registering user.';
+        //messageElement.style.color = 'red'; 
     }
+
+    return null;
 }
 
-async function handleLookupSubmit(event, onLookupComplete) {
+async function handleLookupSubmit(event) {
     const messageElement = document.getElementById('registration-message');
     
     console.log('Lookup form submitted:', event);
@@ -62,37 +68,48 @@ async function handleLookupSubmit(event, onLookupComplete) {
         console.log('Lookup successful:', result);
 
         if (result=="User not found") {
-            messageElement.textContent = 'User not found.';
-            messageElement.style.color = 'red'; 
+            //messageElement.textContent = 'User not found.';
+            //messageElement.style.color = 'red'; 
         } else {
-            messageElement.textContent = 'Lookup successful! Equipment: ' + result;
-            messageElement.style.color = 'green'; 
+            //messageElement.textContent = 'Lookup successful! Equipment: ' + result;
+            //messageElement.style.color = 'green'; 
             //onLookupComplete(json.parse(result));
         }
+
+        return {username: event.target.username.value, department: event.target.department.value, equipment: result};
     } catch (error) {
         console.error('Error looking up user:', error);
         messageElement.textContent = 'Error looking up user.';
         messageElement.style.color = 'red'; 
     }
+
+    return null;
 }
 
-async function handleSubmit(event, onLookupComplete){
-    event.preventDefault();
+async function handleSubmit(event){
     const action = event.target.action.value;
 
     if(action=="register"){
-        handleRegistrationSubmit(event);
+        return handleRegistrationSubmit(event);
     }
     else if(action=="lookup"){
-        await handleLookupSubmit(event, onLookupComplete);
+        return handleLookupSubmit(event);
     }
 }
 
-function RegistrationForm({ onLookupComplete }) {
+function RegistrationForm() {
     const [selectedAction, setSelectedAction] = useState('register');
+    const [showResults, setShowResults] = useState(false);
+    const [actionResults, setActionResults] = useState({});
+    
+    const submit = function(e) {
+        e.preventDefault();
+        handleSubmit(e).then(setActionResults);
+        setShowResults(true);
+    }
 
     return (
-        <form onSubmit={(event) => handleSubmit(event, onLookupComplete)}>
+        <form onSubmit={(event) => submit(event)}>
             <label htmlFor="action"><b>Action</b></label>
             <select name="action" id="action" value={selectedAction} onChange={(e) => setSelectedAction(e.target.value)} required>
                 <option value="register">Register</option>
@@ -121,7 +138,18 @@ function RegistrationForm({ onLookupComplete }) {
             </div>
             }
             <button type="submit"><b>Submit</b></button>
-            <h2 id="registration-message"></h2>
+            <h2 id="registration-message">
+                {showResults && actionResults.equipment != "User not found" && <RegistrationResults 
+                username={actionResults.username} 
+                department={actionResults.department}
+                equipment={actionResults.equipment}
+                />}
+                {showResults && actionResults.equipment == "User not found" && <h2 style={{color: 'red'}}>
+                    User not found
+                </h2>
+                }
+            </h2>
+            
             
         </form>
         

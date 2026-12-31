@@ -6,11 +6,19 @@ from pathlib import Path
 from pydantic import BaseModel
 
 db = {}
+tickets = []
 
 class User(BaseModel):
     username: str
     department: str
     equipment: str
+
+class Ticket(BaseModel):
+    ticketname: str
+    raisedby: str
+    assignedto: str
+    priority: str
+
 
 app = FastAPI()
 
@@ -30,6 +38,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 
 app.frontend("/", directory=FRONTEND_DIST)
+
+@app.post("/ticket/add/")
+def add_ticket(ticket: Ticket):
+    tickets.append(ticket)
+    return "Success!!"
+
+@app.get("/ticket/")
+def get_all_tickets():
+    return tickets
 
 @app.post("/register")
 def register_user(user: User):

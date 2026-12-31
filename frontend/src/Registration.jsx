@@ -4,7 +4,6 @@ import { RegistrationForm } from './RegistrationForm.jsx'
 import RegistrationResults from './RegistrationResults.jsx'
 
 function Registration() {
-    const [lookupResult, setLookupResult] = useState(null);
 
     return (
         <div>
@@ -21,8 +20,7 @@ function Registration() {
             <section className="registration-center">
                 <h1 className="registration-title"><b>Registration & Lookup</b></h1>
                 <div id="form-panel" className="registration-form-panel">
-                    <RegistrationForm onRegistrationComplete={setLookupResult} />
-                    {lookupResult && <RegistrationResults {...lookupResult} />}
+                    <RegistrationForm />
                 </div>
             </section>
         </div>
