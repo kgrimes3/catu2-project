@@ -99,7 +99,7 @@ function Tickets(){
                     <option value="Low">Low</option>
                 </select>
                 
-                <button type="submit" style={{margin: 'auto'}}>Add Ticket</button>
+                <button type="submit" style={{margin: 'auto', marginTop: '16px'}}>Add Ticket</button>
              </form>
             <div className="ticketlist">
                 {ticketList.map((ticket) => (
